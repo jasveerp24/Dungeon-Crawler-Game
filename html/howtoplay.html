@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>How to Play - Dungeon Crawler</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+    <!-- shared nav bar, same markup repeated on every page -->
+    <nav class="navBar">
+        <div class="navInner">
+            <a href="home.html" class="navBrand">Dungeon Crawler</a>
+            <ul class="navList">
+                <li><a href="home.html" class="navLink">Home</a></li>
+                <li><a href="howtoplay.html" class="navLink activeNavLink">How to Play</a></li>
+                <li><a href="rankings.html" class="navLink">Rankings</a></li>
+                <li><a href="settings.html" class="navLink">Settings</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="pageWrapper">
+
+        <div class="heroSection">
+            <h1 class="heroTitle">How to Play</h1>
+            <p class="heroSubtitle">Slip through the dungeon, grab the key, and stay out of sight.</p>
+        </div>
+
+        <!-- each stepCard covers one rule of the game, badges label the topic -->
+        <div class="stepsGrid">
+
+            <div class="stepCard">
+                <span class="stepBadge">Movement</span>
+                <h2 class="stepTitle">Move Around</h2>
+                <p class="stepText">Use the arrow keys or WASD to move your character through the dungeon corridors and rooms, evading the  monsters.</p>
+            </div>
+
+            <div class="stepCard">
+                <span class="stepBadge">Objective</span>
+                <h2 class="stepTitle">Find the Keys</h2>
+                <p class="stepText">Every level hides keys somewhere in the dungeon. Collect it to unlock the exit and move on to the next level.</p>
+            </div>
+
+            <div class="stepCard">
+                <span class="stepBadge">Danger</span>
+                <h2 class="stepTitle">Avoid the Monsters</h2>
+                <p class="stepText">Monsters patrol the dungeon and will chase you if they spot you in their vision cone. Getting caught costs you a life.</p>
+            </div>
+
+            <!-- bushes only exist in levels 4-5, mentioned here so players aren't confused earlier on -->
+            <div class="stepCard">
+                <span class="stepBadge">Stealth</span>
+                <h2 class="stepTitle">Use the Bushes</h2>
+                <p class="stepText">From level four onwards, bushes let you hide from monsters. Step inside one to break line of sight and wait out a chase.</p>
+            </div>
+
+            <div class="stepCard">
+                <span class="stepBadge">Lives</span>
+                <h2 class="stepTitle">Watch Your Lives</h2>
+                <p class="stepText">You start with 3 lives. Lose them all and it is game over, so plan each move carefully.</p>
+            </div>
+
+            <div class="stepCard">
+                <span class="stepBadge">Boosters</span>
+                <h2 class="stepTitle">Collect Boosters for an advantage</h2>
+                <p class="stepText">Level 4 consists of a Speed Booster and Level 5 of an Invisibility Booster for 8 seconds. Collect lives in Level 3 and 4 to get one more chance.</p>
+            </div>
+
+            <div class="stepCard">
+                <span class="stepBadge">Scoring</span>
+                <h2 class="stepTitle">Play for Points</h2>
+                <p class="stepText">You earn a stealth bonus for avoiding detection, a time bonus for finishing quickly, and a streak multiplier for consecutive clean levels.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <footer class="siteFooter">
+        &copy; 2026 Dungeon Crawler. All rights reserved.
+    </footer>
+
+    <!-- applies saved session brightness on load, same as every other page -->
+    <script type="module" src="../js/applyBrightness.js"></script>
+    <script type="module" src="../js/pageTransition.js"></script>
+</body>
+</html>

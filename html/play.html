@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dungeon Crawler</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body class="gamePage">
+
+    <!-- shared nav bar, same markup repeated on every page -->
+    <nav class="navBar">
+        <div class="navInner">
+            <a href="home.html" class="navBrand">Dungeon Crawler</a>
+            <ul class="navList">
+                <li><a href="home.html" class="navLink">Home</a></li>
+                <li><a href="howtoplay.html" class="navLink">How to Play</a></li>
+                <li><a href="rankings.html" class="navLink">Rankings</a></li>
+                <li><a href="settings.html" class="navLink">Settings</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="pageWrapper">
+
+        <div class="gameMainRow">
+
+            <!-- canvas is where main.js does all of its drawing, plus the two overlays that sit on top of it -->
+            <div class="gameWrapper">
+                <canvas id="gameCanvas" width="780" height="540"></canvas>
+
+                <!-- shown while the pause state is active, purely visual -->
+                <div id="pausedOverlay" class="pausedOverlay hidden">
+                    <h2>Paused</h2>
+                </div>
+
+                <!-- reused for both the win and game over screens, text filled in by JS -->
+                <div id="messageScreen" class="messageScreen hidden">
+                    <h1 id="messageTitle"></h1>
+                    <p id="messageText"></p>
+                    <div class="messageButtons">
+                        <button id="restartButton" class="primaryButton">Play Again</button>
+                        <button id="returnHomeButton" class="secondaryButton">Return to Home</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- sidebar holds game controls, live HUD stats and the controls reference -->
+            <div class="gameSidebar">
+
+                <div class="gameControlsRow">
+                    <button type="button" id="pauseButton" class="actionButton greenOutline">Pause</button>
+                    <button type="button" id="restartGameButton" class="actionButton blueOutline">Restart</button>
+                </div>
+
+                <button type="button" id="leaveButton" class="actionButton redOutline leaveButton">Leave</button>
+
+                <!-- score, lives and level text are updated every frame by hud.js -->
+                <div class="hud">
+                    <span id="scoreDisplay" class="hudItem">Score: 0</span>
+                    <span id="livesDisplay" class="hudItem">Lives: 3</span>
+                    <span id="levelDisplay" class="hudItem">Level: 1</span>
+                </div>
+
+                <div class="controlsPanel">
+                    <p class="controlsTitle">Controls</p>
+                    <div class="guideGrid">
+                        <div class="guideItem">
+                            <span class="guideKey">↑ ↓ ← →</span>
+                            <span class="guideDesc">Move</span>
+                        </div>
+                        <div class="guideItem">
+                            <span class="guideKey">WASD</span>
+                            <span class="guideDesc">Move</span>
+                        </div>
+                        <div class="guideItem">
+                            <span class="guideKey">Bush</span>
+                            <span class="guideDesc">Walk in to hide</span>
+                        </div>
+                        <div class="guideItem">
+                            <span class="guideKey">Key</span>
+                            <span class="guideDesc">Collect to unlock exit</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- confirm overlays for restart, leave and return home, shown/hidden by main.js -->
+    <div id="restartConfirmOverlay" class="confirmOverlay hidden">
+        <div class="confirmCard">
+            <p class="confirmMessage">Are you sure you want to restart? Your current progress will be lost.</p>
+            <div class="confirmButtons">
+                <button type="button" id="restartConfirmYes" class="dangerButton">Yes, Restart</button>
+                <button type="button" id="restartConfirmCancel" class="secondaryButton">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="leaveConfirmOverlay" class="confirmOverlay hidden">
+        <div class="confirmCard">
+            <p class="confirmMessage">Are you sure you want to leave? Your current progress will be lost.</p>
+            <div class="confirmButtons">
+                <button type="button" id="leaveConfirmYes" class="dangerButton">Yes, Leave</button>
+                <button type="button" id="leaveConfirmCancel" class="secondaryButton">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- shown from the game over / win screen's Return to Home button. no
+         "progress will be lost" wording here, unlike restart and leave -
+         the run has already ended and the score is already saved by this point -->
+    <div id="returnHomeConfirmOverlay" class="confirmOverlay hidden">
+        <div class="confirmCard">
+            <p class="confirmMessage">Return to the homepage?</p>
+            <div class="confirmButtons">
+                <button type="button" id="returnHomeConfirmYes" class="dangerButton">Yes, Return</button>
+                <button type="button" id="returnHomeConfirmCancel" class="secondaryButton">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- applies saved session brightness on load, same as every other page -->
+    <script type="module" src="../js/applyBrightness.js"></script>
+    <script type="module" src="../js/modules/main.js"></script>
+    <script type="module" src="../js/pageTransition.js"></script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Rankings - Dungeon Crawler</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+    <!-- shared nav bar, same markup repeated on every page -->
+    <nav class="navBar">
+        <div class="navInner">
+            <a href="home.html" class="navBrand">Dungeon Crawler</a>
+            <ul class="navList">
+                <li><a href="home.html" class="navLink">Home</a></li>
+                <li><a href="howtoplay.html" class="navLink">How to Play</a></li>
+                <li><a href="rankings.html" class="navLink activeNavLink">Rankings</a></li>
+                <li><a href="settings.html" class="navLink">Settings</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="pageWrapper">
+
+        <div class="heroSection">
+            <h1 class="heroTitle">Rankings</h1>
+            <p class="heroSubtitle">The top adventurers, ranked by their best score.</p>
+        </div>
+
+        <!-- leaderboard table, rows are built entirely by rankingsPage.js -->
+        <div class="card">
+            <div class="tableWrapper">
+                <table class="rankingsTable">
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>Player</th>
+                            <th>Score</th>
+                            <th>Level Reached</th>
+                        </tr>
+                    </thead>
+                    <tbody id="rankingsBody">
+                        <!--
+                            filled from JS by rankingsPage.js, reading the leaderboard
+                            saved by scoring.js and sorting it highest score first.
+
+                            for the top three rows, the rank cell gets a span with
+                            class rankBadge plus rankGold / rankSilver / rankBronze,
+                            for example: <span class="rankBadge rankGold">1</span>
+
+                            remaining rows just use a plain rank number.
+                        -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- shows the logged in player's own rank even if they are off the -->
+        <!-- visible leaderboard, hidden until JS has a player to show -->
+        <div id="currentUserCard" class="currentUserCard hidden">
+            <div class="currentUserHeader">📍 Your current position</div>
+            <div class="currentUserBody">
+                <div class="rankBox">
+                    <span class="rankLabel">RANK</span>
+                    <span class="rankNumber" id="currentUserRank">-</span>
+                </div>
+                <div class="userInfo">
+                    <div><span class="infoLabel">Player:</span> <span id="currentUserName">-</span></div>
+                    <div><span class="infoLabel">Score:</span> <span id="currentUserScore">-</span></div>
+                    <div><span class="infoLabel">Level Reached:</span> <span id="currentUserLevel">-</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- static explainer text, doesn't change from JS -->
+        <div class="leaderboardInfo">
+            <p>📊 <strong>How ranking works:</strong> players are ranked by their highest score. Score is made up of a stealth bonus, a time bonus, and a streak multiplier for consecutive clean levels.</p>
+            <p>🔄 <strong>Note:</strong> only players who have completed at least one run appear on the leaderboard.</p>
+        </div>
+
+    </div>
+
+    <footer class="siteFooter">
+        &copy; 2026 Dungeon Crawler. All rights reserved.
+    </footer>
+
+    <!-- applies saved session brightness on load, same as every other page -->
+    <script type="module" src="../js/applyBrightness.js"></script>
+    <script type="module" src="../js/rankingsPage.js"></script>
+    <script type="module" src="../js/pageTransition.js"></script>
+</body>
+</html>

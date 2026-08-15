@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dungeon Crawler - Home</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body class="homeBody">
+
+    <!-- shared nav bar, same markup repeated on every page -->
+    <nav class="navBar">
+        <div class="navInner">
+            <a href="home.html" class="navBrand">Dungeon Crawler</a>
+            <ul class="navList">
+                <li><a href="home.html" class="navLink activeNavLink">Home</a></li>
+                <li><a href="howtoplay.html" class="navLink">How to Play</a></li>
+                <li><a href="rankings.html" class="navLink">Rankings</a></li>
+                <li><a href="settings.html" class="navLink">Settings</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- welcome card with the play button, main entry point into the game -->
+    <main class="homeMain">
+        <div class="homeCard">
+            <img src="../assets/gameIcon.png" alt="Dungeon Crawler icon" class="homeIcon">
+
+            <h1 class="homeTitle">Dungeon Crawler</h1>
+            <p class="homeTagline">Sneak, search, survive.</p>
+
+            <!-- filled in by homePage.js with the logged in user's name -->
+            <p id="welcomeMessage" class="welcomeMessage"></p>
+
+            <a href="play.html" id="playButton" class="homePlayButton">Play</a>
+        </div>
+    </main>
+
+    <!-- logout button sits outside homeCard so it stays fixed at the bottom -->
+    <div class="homeLogoutRow">
+        <button type="button" id="logoutButton" class="actionButton redOutline" onclick="confirmLogout()">Logout</button>
+    </div>
+
+    <!-- hidden until confirmLogout() shows it, prevents accidental logout -->
+    <div id="logoutConfirmOverlay" class="confirmOverlay hidden">
+        <div class="confirmCard">
+            <p class="confirmMessage">Are you sure you want to logout?</p>
+            <div class="confirmButtons">
+                <button type="button" id="logoutConfirmYes" class="dangerButton">Yes, Logout</button>
+                <button type="button" id="logoutConfirmCancel" class="secondaryButton">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="siteFooter">
+        &copy; 2026 Dungeon Crawler. All rights reserved.
+    </footer>
+
+    <!-- applies saved session brightness on load, same as every other page -->
+    <script type="module" src="../js/applyBrightness.js"></script>
+    <script type="module" src="../js/homePage.js"></script>
+    <script type="module" src="../js/pageTransition.js"></script>
+</body>
+</html>

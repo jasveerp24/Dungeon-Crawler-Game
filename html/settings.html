@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Settings - Dungeon Crawler</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+    <!-- shared nav bar, same markup repeated on every page -->
+    <nav class="navBar">
+        <div class="navInner">
+            <a href="home.html" class="navBrand">Dungeon Crawler</a>
+            <ul class="navList">
+                <li><a href="home.html" class="navLink">Home</a></li>
+                <li><a href="howtoplay.html" class="navLink">How to Play</a></li>
+                <li><a href="rankings.html" class="navLink">Rankings</a></li>
+                <li><a href="settings.html" class="navLink activeNavLink">Settings</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="pageWrapper">
+
+        <div class="heroSection">
+            <h1 class="heroTitle">Settings</h1>
+            <p class="heroSubtitle">Adjust how the game looks and plays. These settings only last for this browser session.</p>
+        </div>
+
+        <!-- both sliders write straight to sessionStorage, read back by applyBrightness.js and audio.js -->
+        <div class="settingsList">
+
+            <div class="settingSliderRow">
+                <label for="volumeSlider" class="settingLabel">Volume</label>
+                <input type="range" id="volumeSlider" class="settingSlider" min="0" max="10" value="7">
+            </div>
+
+            <div class="settingSliderRow">
+                <label for="brightnessSlider" class="settingLabel">Brightness</label>
+                <input type="range" id="brightnessSlider" class="settingSlider" min="85" max="115" value="100">
+            </div>
+
+        </div>
+
+        <!-- static info cards, no JS involved here -->
+        <div class="settingsInfoGrid">
+
+            <div class="card infoCard">
+                <h2 class="infoCardTitle">Terms of Use</h2>
+                <p class="infoCardText">
+                    This game was built as coursework for CST2120. Progress,
+                    rankings and account data are stored locally in your
+                    browser and are not transmitted anywhere else.
+                </p>
+            </div>
+
+            <div class="card infoCard">
+                <h2 class="infoCardTitle">Privacy Policy</h2>
+                <p class="infoCardText">
+                    Account details and rankings are saved in local
+                    storage, and volume and brightness are saved in
+                    session storage for this tab only. Nothing is sent
+                    to a server, and clearing your browser data removes
+                    it completely.
+                </p>
+            </div>
+
+            <div class="card infoCard">
+                <h2 class="infoCardTitle">About Us</h2>
+                <p class="infoCardText">
+                    Dungeon Crawler is a browser-based stealth game built
+                    as coursework for the CST2120 Web Applications and
+                    Databases module, exploring dungeon generation,
+                    monster detection and vanilla JavaScript game logic.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <footer class="siteFooter">
+        &copy; 2026 Dungeon Crawler. All rights reserved.
+    </footer>
+
+    <!-- applies saved session brightness on load, same as every other page -->
+    <script type="module" src="../js/applyBrightness.js"></script>
+    <script type="module" src="../js/settingsPage.js"></script>
+    <script type="module" src="../js/pageTransition.js"></script>
+</body>
+</html>

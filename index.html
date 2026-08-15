@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dungeon Crawler - Login</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="loginPage">
+
+    <div class="loginWrapper">
+
+        <h1 class="loginBrand">Dungeon Crawler</h1>
+
+        <div class="card authCard">
+
+            <!-- swaps between login and register panels, showAuthTab lives in js/auth.js -->
+            <div class="tabSwitch">
+                <button id="loginTabButton" class="tabButton activeTab" onclick="showAuthTab('login')">Login</button>
+                <button id="registerTabButton" class="tabButton" onclick="showAuthTab('register')">Register</button>
+            </div>
+
+            <!-- login panel, visible by default -->
+            <form id="loginPanel" class="authPanel">
+                <div class="formGroup">
+                    <label for="loginUsername" class="formLabel">Username or Email</label>
+                    <input type="text" id="loginUsername" class="formInput">
+                </div>
+                <div class="formGroup">
+                    <label for="loginPassword" class="formLabel">Password</label>
+                    <input type="password" id="loginPassword" class="formInput">
+                </div>
+                <p id="loginError" class="formHint hidden"></p>
+                <button type="submit" class="primaryButton">Log In</button>
+
+                <p class="switchText">No account? <span onclick="showAuthTab('register')">Register</span></p>
+            </form>
+
+            <!-- register panel, hidden until the register tab is clicked -->
+            <form id="registerPanel" class="authPanel hidden">
+                <div class="formGroup">
+                    <label for="registerUsername" class="formLabel">Username</label>
+                    <input type="text" id="registerUsername" class="formInput">
+                </div>
+                <div class="formGroup">
+                    <label for="registerEmail" class="formLabel">Email</label>
+                    <input type="email" id="registerEmail" class="formInput">
+                </div>
+                <div class="formGroup">
+                    <label for="registerAge" class="formLabel">Age</label>
+                    <input type="number" id="registerAge" class="formInput" min="13" max="100">
+                </div>
+                <div class="formGroup">
+                    <label for="registerPassword" class="formLabel">Password</label>
+                    <input type="password" id="registerPassword" class="formInput">
+                </div>
+                <p id="registerError" class="formHint hidden"></p>
+                <button type="submit" class="primaryButton">Create Account</button>
+
+                <p class="switchText">Already have an account? <span onclick="showAuthTab('login')">Login</span></p>
+            </form>
+
+        </div>
+
+        <p class="copyrightText">&copy; 2026 Dungeon Crawler. All rights reserved.</p>
+
+    </div>
+
+    <!-- auth.js handles tab switching, validation, and login/register logic -->
+    <script type="module" src="js/auth.js"></script>
+    <script type="module" src="js/applyBrightness.js"></script>
+    <script type="module" src="js/pageTransition.js"></script>
+</body>
+</html>
